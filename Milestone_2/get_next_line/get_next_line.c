@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:42:51 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/01 12:59:55 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:37:57 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,7 @@ char	*get_next_line(int fd)
 	char		*remainder;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
-	{
-		cleanup(NULL, store, NULL);
-		store = NULL;
 		return (NULL);
-	}
 	store = read_file(fd, store);
 	if (!store || store[0] == '\0')
 		return (cleanup(NULL, store, NULL));
@@ -48,7 +44,7 @@ char	*read_file(int fd, char *store)
 	int		err_read;
 	char	*joined_store;
 
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (cleanup(NULL, NULL, store));
 	while (1)
