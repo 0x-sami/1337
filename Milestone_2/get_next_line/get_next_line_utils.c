@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:43:54 by ysalama           #+#    #+#             */
-/*   Updated: 2026/11/29 16:44:03 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:02:27 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,7 @@ char	*ft_strdup(const char *s)
 
 	if (!s)
 		return (NULL);
-	s_len = 0;
-	while (*s++)
-		s_len++;
+	s_len = ft_strchr(s, '\0') - s;
 	ptr = malloc(s_len * sizeof(char) + 1);
 	if (!ptr)
 		return (NULL);
@@ -58,17 +56,16 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 
 	if (!s)
 		return (NULL);
-	s_len = 0;
-	while (*s++)
-		s_len++;
+	s_len = ft_strchr(s, '\0') - s;
 	if (start >= s_len)
 		return (ft_strdup(""));
-	if (len >= s_len)
+	if (len >= s_len - start)
 		len = s_len - start;
 	sub = malloc(len * sizeof(char) + 1);
 	if (!sub)
 		return (NULL);
-	ft_memcpy(sub, s + start, len + 1);
+	ft_memcpy(sub, s + start, len);
+	sub[len] = '\0';
 	return (sub);
 }
 
@@ -76,26 +73,26 @@ char	*ft_strjoin(char *stash, char *buffer, int buffer_size)
 {
 	char	*joined;
 	size_t	stash_len;
-	size_t	buffer_len;
 	int		i;
 
+	if (!stash)
+		stash = ft_strdup("");
 	if (!stash || !buffer)
 		return (NULL);
-	while (*stash++)
-		stash_len++;
+	stash_len = ft_strchr(stash, '\0') - stash;
 	joined = malloc((stash_len + buffer_size) + 1);
 	if (!joined)
-		return (NULL);
+		return (cleanup(NULL, stash, NULL));
 	i = -1;
 	while (stash[++i])
 		joined[i] = stash[i];
-	i = -1;
-	while (buffer[++i])
+	i = 0;
+	while (i < buffer_size)
 	{
-		joined[stash_len] = buffer[i];
-		stash_len++;
+		joined[stash_len + i] = buffer[i];
+		i++;
 	}
-	joined[stash_len] = '\0';
+	joined[stash_len + buffer_size] = '\0';
 	free(stash);
 	return (joined);
 }

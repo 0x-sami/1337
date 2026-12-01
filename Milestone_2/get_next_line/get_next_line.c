@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:42:51 by ysalama           #+#    #+#             */
-/*   Updated: 2026/11/29 16:51:30 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/01 12:59:55 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 char	*extract_line(char *store);
 char	*extract_remainder(char *store);
 char	*read_file(int fd, char *store);
-char	*cleanup(char *return_value, char *freeable1, char *freeable2);
 
 char	*get_next_line(int fd)
 {

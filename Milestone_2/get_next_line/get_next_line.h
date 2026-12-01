@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:46:36 by ysalama           #+#    #+#             */
-/*   Updated: 2026/11/29 16:50:43 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:02:10 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,10 @@
 
 # define BUFFER_SIZE 42
 
-// get next line
+// getnext_line
 char	*get_next_line(int fd);
+// get_next_line extra util
+char	*cleanup(char *return_value, char *freeable1, char *freeable2);
 
 // utils
 char	*ft_strdup(const char *s);
