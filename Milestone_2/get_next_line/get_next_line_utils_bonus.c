@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:58 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/01 15:09:37 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:58:40 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ char	*ft_strjoin_bonus(char *stash, char *buffer, int buffer_size)
 	stash_len = ft_strchr_bonus(stash, '\0') - stash;
 	joined = malloc((stash_len + buffer_size) + 1);
 	if (!joined)
-		return (cleanup(NULL, stash, NULL));
+		return (cleanup_bonus(NULL, stash, NULL));
 	i = -1;
 	while (stash[++i])
 		joined[i] = stash[i];

@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:40 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/01 15:09:12 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:55:27 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,9 @@
 #  define BUFFER_SIZE 42
 # endif
 
-typedef struct s_list
-{
-	int				fd;
-	char			*stash;
-	struct s_list	*next;
-}					t_list;
+# ifndef MAX_FD
+#  define MAX_FD 1024
+# endif
 
 char	*get_next_line_bonus(int fd);
 char	*cleanup_bonus(char *return_value, char *freeable1, char *freeable2);
