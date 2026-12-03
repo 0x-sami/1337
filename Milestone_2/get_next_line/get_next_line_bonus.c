@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/02 15:58:13 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:14:20 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,18 +54,14 @@ static char	*read_file_bonus(int fd, char *store)
 			return (cleanup_bonus(NULL, buffer, store));
 		if (err_read == 0)
 			break ;
+		buffer[err_read] = '\0';
+		joined_store = ft_strjoin_bonus(store, buffer, err_read);
+		if (!joined_store)
+			return (cleanup_bonus(NULL, buffer, store));
 		else
-		{
-			buffer[err_read] = '\0';
-			joined_store = ft_strjoin_bonus(store, buffer, err_read);
-			if (!joined_store)
-				return (cleanup_bonus(NULL, buffer, store));
-			else
-				store = joined_store;
-			if (ft_strchr_bonus(store, '\n'))
-				break ;
-			continue ;
-		}
+			store = joined_store;
+		if (ft_strchr_bonus(store, '\n'))
+			break ;
 	}
 	return (cleanup_bonus(store, buffer, NULL));
 }
@@ -98,22 +94,22 @@ static char	*extract_line_bonus(char *store)
 static char	*extract_remainder_bonus(char *store)
 {
 	int		new_line;
-	int		EOL;
+	int		eol;
 	char	*line;
 
 	if (!store)
 		return (NULL);
 	new_line = 0;
-	EOL = 0;
+	eol = 0;
 	if (!ft_strchr_bonus(store, '\n'))
 		return (ft_strdup_bonus(""));
 	else
 	{
 		while (store[new_line] != '\n')
 			new_line++;
-		while (store[EOL])
-			EOL++;
-		line = ft_substr_bonus(store, new_line + 1, EOL - (new_line + 1));
+		while (store[eol])
+			eol++;
+		line = ft_substr_bonus(store, new_line + 1, eol - (new_line + 1));
 		if (!line)
 			return (NULL);
 		return (line);
