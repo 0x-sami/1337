@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/03 10:14:20 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/06 15:56:05 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char	*get_next_line(int fd)
 	char		*line;
 	char		*remainder;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_FD)
 		return (NULL);
 	store[fd] = read_file_bonus(fd, store[fd]);
 	if (!store[fd] || store[fd][0] == '\0')
