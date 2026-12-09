@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:40 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/02 15:55:27 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:36:24 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 #  define MAX_FD 1024
 # endif
 
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 char	*cleanup_bonus(char *return_value, char *freeable1, char *freeable2);
 char	*ft_strdup_bonus(const char *s);
 char	*ft_strchr_bonus(const char *s, int c);
