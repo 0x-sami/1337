@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 16:49:11 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:51:20 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static char	*read_file_bonus(int fd, char *store)
 		buffer[err_read] = '\0';
 		joined_store = ft_strjoin_bonus(store, buffer, err_read);
 		if (!joined_store)
-			return (cleanup_bonus(NULL, buffer, &store));
+			return (cleanup_bonus(NULL, buffer, NULL));
 		else
 			store = joined_store;
 		if (ft_strchr_bonus(store, '\n'))
@@ -102,7 +102,7 @@ static char	*extract_remainder_bonus(char *store)
 	new_line = 0;
 	eol = 0;
 	if (!ft_strchr_bonus(store, '\n'))
-		return (ft_strdup_bonus(""));
+		return (NULL);
 	else
 	{
 		while (store[new_line] != '\n')
