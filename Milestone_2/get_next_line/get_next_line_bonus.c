@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 16:51:20 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:55:24 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ char	*get_next_line(int fd)
 		return (cleanup_bonus(NULL, NULL, &store[fd]));
 	remainder = extract_remainder_bonus(store[fd]);
 	if (!remainder)
-		return (cleanup_bonus(NULL, line, &store[fd]));
+		return (cleanup_bonus(line, NULL, &store[fd]));
 	free(store[fd]);
 	store[fd] = remainder;
 	return (line);
