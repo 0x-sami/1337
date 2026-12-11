@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:40 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 12:46:35 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:48:57 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*cleanup_bonus(char *return_value, char *freeable1, char *store);
+char	*cleanup_bonus(char *return_value, char *freeable1, char **store);
 char	*ft_strdup_bonus(const char *s);
 char	*ft_strchr_bonus(const char *s, int c);
 char	*ft_substr_bonus(char const *s, unsigned int start, size_t len);

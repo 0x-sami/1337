@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 12:52:58 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:49:11 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ char	*get_next_line(int fd)
 		return (NULL);
 	store[fd] = read_file_bonus(fd, store[fd]);
 	if (!store[fd] || store[fd][0] == '\0')
-		return (cleanup_bonus(NULL, NULL, store[fd]));
+		return (cleanup_bonus(NULL, NULL, &store[fd]));
 	line = extract_line_bonus(store[fd]);
 	if (!line)
-		return (cleanup_bonus(NULL, NULL, store[fd]));
+		return (cleanup_bonus(NULL, NULL, &store[fd]));
 	remainder = extract_remainder_bonus(store[fd]);
 	if (!remainder)
-		return (cleanup_bonus(NULL, line, store[fd]));
+		return (cleanup_bonus(NULL, line, &store[fd]));
 	free(store[fd]);
 	store[fd] = remainder;
 	return (line);
@@ -46,18 +46,18 @@ static char	*read_file_bonus(int fd, char *store)
 
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (cleanup_bonus(NULL, NULL, store));
+		return (cleanup_bonus(NULL, NULL, &store));
 	while (1)
 	{
 		err_read = read(fd, buffer, BUFFER_SIZE);
 		if (err_read == -1)
-			return (cleanup_bonus(NULL, buffer, store));
+			return (cleanup_bonus(NULL, buffer, &store));
 		if (err_read == 0)
 			break ;
 		buffer[err_read] = '\0';
 		joined_store = ft_strjoin_bonus(store, buffer, err_read);
 		if (!joined_store)
-			return (cleanup_bonus(NULL, buffer, store));
+			return (cleanup_bonus(NULL, buffer, &store));
 		else
 			store = joined_store;
 		if (ft_strchr_bonus(store, '\n'))
@@ -116,10 +116,13 @@ static char	*extract_remainder_bonus(char *store)
 	}
 }
 
-char	*cleanup_bonus(char *return_value, char *freeable1, char *store)
+char	*cleanup_bonus(char *return_value, char *freeable1, char **store)
 {
 	free(freeable1);
-	store = NULL;
-	free(store);
+	if (store)
+	{
+		free(*store);
+		*store = NULL;
+	}
 	return (return_value);
 }
