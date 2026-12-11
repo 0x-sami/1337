@@ -21,7 +21,7 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*cleanup(char *return_value, char *freeable1, char *store);
+char	*cleanup(char *return_value, char *freeable1, char **store);
 char	*ft_strdup(const char *s);
 char	*ft_strchr(const char *s, int c);
 char	*ft_substr(char const *s, unsigned int start, size_t len);

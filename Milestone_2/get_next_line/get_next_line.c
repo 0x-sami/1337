@@ -25,14 +25,16 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	store = read_file(fd, store);
-	if (!store || store[0] == '\0')
-		return (cleanup(NULL, NULL, store));
+	if (!store)
+		return (NULL);
+	if (store[0] == '\0')
+		return (cleanup(NULL, NULL, &store));
 	line = extract_line(store);
 	if (!line)
-		return (cleanup(NULL, NULL, store));
+		return (cleanup(NULL, NULL, &store));
 	remainder = extract_remainder(store);
 	if (!remainder)
-		return (cleanup(NULL, line, store));
+		return (cleanup(NULL, line, &store));
 	free(store);
 	store = remainder;
 	return (line);
@@ -46,15 +48,14 @@ char	*read_file(int fd, char *store)
 
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (cleanup(NULL, NULL, store));
+		return (cleanup(NULL, NULL, &store));
 	while (1)
 	{
 		err_read = read(fd, buffer, BUFFER_SIZE);
 		if (err_read == -1)
-			return (cleanup(NULL, buffer, store));
+			return (cleanup(NULL, buffer, &store));
 		if (err_read == 0)
 			break ;
-		buffer[err_read] = '\0';
 		joined_store = ft_strjoin(store, buffer, err_read);
 		if (!joined_store)
 			return (cleanup(NULL, buffer, NULL));
@@ -102,7 +103,7 @@ char	*extract_remainder(char *store)
 	new_line = 0;
 	eol = 0;
 	if (!ft_strchr(store, '\n'))
-		return (ft_strdup(""));
+		return (NULL);
 	else
 	{
 		while (store[new_line] != '\n')
@@ -116,10 +117,13 @@ char	*extract_remainder(char *store)
 	}
 }
 
-char	*cleanup(char *return_value, char *freeable1, char *store)
+char	*cleanup(char *return_value, char *freeable1, char **store)
 {
 	free(freeable1);
-	store = NULL;
-	free(store);
+	if (store)
+	{
+		free(*store);
+		*store = NULL;
+	}
 	return (return_value);
 }
