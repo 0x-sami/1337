@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:20 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/06 15:56:05 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 12:52:58 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ char	*get_next_line(int fd)
 		return (NULL);
 	store[fd] = read_file_bonus(fd, store[fd]);
 	if (!store[fd] || store[fd][0] == '\0')
-		return (cleanup_bonus(NULL, store[fd], NULL));
+		return (cleanup_bonus(NULL, NULL, store[fd]));
 	line = extract_line_bonus(store[fd]);
 	if (!line)
-		return (cleanup_bonus(NULL, store[fd], NULL));
+		return (cleanup_bonus(NULL, NULL, store[fd]));
 	remainder = extract_remainder_bonus(store[fd]);
 	if (!remainder)
-		return (cleanup_bonus(NULL, store[fd], line));
+		return (cleanup_bonus(NULL, line, store[fd]));
 	free(store[fd]);
 	store[fd] = remainder;
 	return (line);
@@ -116,9 +116,10 @@ static char	*extract_remainder_bonus(char *store)
 	}
 }
 
-char	*cleanup_bonus(char *return_value, char *freeable1, char *freeable2)
+char	*cleanup_bonus(char *return_value, char *freeable1, char *store)
 {
 	free(freeable1);
-	free(freeable2);
+	store = NULL;
+	free(store);
 	return (return_value);
 }

@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:59:58 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/02 15:58:40 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 12:42:40 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,31 +69,31 @@ char	*ft_substr_bonus(char const *s, unsigned int start, size_t len)
 	return (sub);
 }
 
-char	*ft_strjoin_bonus(char *stash, char *buffer, int buffer_size)
+char	*ft_strjoin_bonus(char *store, char *buffer, int buffer_size)
 {
 	char	*joined;
-	size_t	stash_len;
+	size_t	store_len;
 	int		i;
 
-	if (!stash)
-		stash = ft_strdup_bonus("");
-	if (!stash || !buffer)
+	if (!store)
+		store = ft_strdup_bonus("");
+	if (!store || !buffer)
 		return (NULL);
-	stash_len = ft_strchr_bonus(stash, '\0') - stash;
-	joined = malloc((stash_len + buffer_size) + 1);
+	store_len = ft_strchr_bonus(store, '\0') - store;
+	joined = malloc((store_len + buffer_size) + 1);
 	if (!joined)
-		return (cleanup_bonus(NULL, stash, NULL));
+		return (cleanup_bonus(NULL, store, NULL));
 	i = -1;
-	while (stash[++i])
-		joined[i] = stash[i];
+	while (store[++i])
+		joined[i] = store[i];
 	i = 0;
 	while (i < buffer_size)
 	{
-		joined[stash_len + i] = buffer[i];
+		joined[store_len + i] = buffer[i];
 		i++;
 	}
-	joined[stash_len + buffer_size] = '\0';
-	free(stash);
+	joined[store_len + buffer_size] = '\0';
+	free(store);
 	return (joined);
 }
 

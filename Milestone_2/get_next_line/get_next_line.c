@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:42:51 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/03 10:13:13 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 12:45:54 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ char	*get_next_line(int fd)
 		return (NULL);
 	store = read_file(fd, store);
 	if (!store || store[0] == '\0')
-		return (cleanup(NULL, store, NULL));
+		return (cleanup(NULL, NULL, store));
 	line = extract_line(store);
 	if (!line)
-		return (cleanup(NULL, store, NULL));
+		return (cleanup(NULL, NULL, store));
 	remainder = extract_remainder(store);
 	if (!remainder)
-		return (cleanup(NULL, store, line));
+		return (cleanup(NULL, line, store));
 	free(store);
 	store = remainder;
 	return (line);
@@ -57,7 +57,7 @@ char	*read_file(int fd, char *store)
 		buffer[err_read] = '\0';
 		joined_store = ft_strjoin(store, buffer, err_read);
 		if (!joined_store)
-			return (cleanup(NULL, buffer, store));
+			return (cleanup(NULL, buffer, NULL));
 		else
 			store = joined_store;
 		if (ft_strchr(store, '\n'))
@@ -116,9 +116,10 @@ char	*extract_remainder(char *store)
 	}
 }
 
-char	*cleanup(char *return_value, char *freeable1, char *freeable2)
+char	*cleanup(char *return_value, char *freeable1, char *store)
 {
 	free(freeable1);
-	free(freeable2);
+	store = NULL;
+	free(store);
 	return (return_value);
 }
