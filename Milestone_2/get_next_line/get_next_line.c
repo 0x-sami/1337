@@ -6,7 +6,7 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:42:51 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 16:55:41 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:31:10 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-char	*read_file(int fd, char *store)
+static char	*read_file(int fd, char *store)
 {
 	char	*buffer;
 	int		err_read;
@@ -67,7 +67,7 @@ char	*read_file(int fd, char *store)
 	return (cleanup(store, buffer, NULL));
 }
 
-char	*extract_line(char *store)
+static char	*extract_line(char *store)
 {
 	int		i;
 	char	*line;
@@ -92,7 +92,7 @@ char	*extract_line(char *store)
 	return (line);
 }
 
-char	*extract_remainder(char *store)
+static char	*extract_remainder(char *store)
 {
 	int		new_line;
 	int		eol;
