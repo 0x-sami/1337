@@ -6,15 +6,15 @@
 /*   By: ysalama <ysalama@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:42:51 by ysalama           #+#    #+#             */
-/*   Updated: 2026/12/11 17:31:10 by ysalama          ###   ########.fr       */
+/*   Updated: 2026/12/12 11:10:38 by ysalama          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*extract_line(char *store);
-char	*extract_remainder(char *store);
-char	*read_file(int fd, char *store);
+static char	*extract_line(char *store);
+static char	*extract_remainder(char *store);
+static char	*read_file(int fd, char *store);
 
 char	*get_next_line(int fd)
 {
